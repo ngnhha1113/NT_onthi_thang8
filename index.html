@@ -4,82 +4,243 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#c8334e" />
-    <meta name="description" content="Ôn thi từ vựng tiếng Nhật theo chủ đề, trắc nghiệm có hiển thị nghĩa." />
-    <title>Ôn thi từ vựng tiếng Nhật</title>
+    <meta name="description" content="Ôn thi từ vựng tiếng Nhật theo chủ đề, trắc nghiệm có hiển thị nghĩa từ vựng. 353 câu, 12 chủ đề." />
+    <title>Ôn thi từ vựng tiếng Nhật · 353 câu trắc nghiệm</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <main class="landing">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg class="icon"><use href="assets/icons.svg#i-cherry" /></svg>
-        </span>
-        <h1>Ôn thi từ vựng tiếng Nhật</h1>
-      </div>
-      <p>
-        Trắc nghiệm theo chủ đề, có hiển thị nghĩa từ vựng sau khi trả lời.
-        Dùng được trên máy tính và điện thoại.
-      </p>
-
-      <section class="card-hero">
-        <span class="pill">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-sparkle" /></svg>
-          Sẵn sàng
-        </span>
-        <h2>Bắt đầu làm bài</h2>
-        <div class="count" id="qCount">Đang tải dữ liệu…</div>
-        <button id="startBtn" type="button">
+      <nav class="top-bar">
+        <a class="brand" href="index.html" aria-label="Trang chủ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="assets/icons.svg#i-cherry" /></svg>
+          </span>
+          <span class="brand-text">Sakura<span class="brand-accent"> Vocab</span></span>
+        </a>
+        <a class="top-cta" href="quiz.html">
+          Bắt đầu
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right" /></svg>
-          Vào làm bài
-        </button>
+        </a>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            <span id="heroCount">Đang tải…</span>
+          </span>
+          <h1>
+            Học từ vựng<br />
+            tiếng Nhật mỗi ngày,<br />
+            <span class="hl">không cần đăng ký.</span>
+          </h1>
+          <p class="lead">
+            Trắc nghiệm theo 12 chủ đề, có hiển thị nghĩa từ vựng ngay khi trả lời.
+            Trộn câu hỏi, xem lại câu sai, dùng phím tắt — mở được trên mọi thiết bị.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary lg" href="quiz.html">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right" /></svg>
+              Vào làm bài ngay
+            </a>
+            <a class="btn ghost lg" href="#preview">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye" /></svg>
+              Xem câu mẫu
+            </a>
+          </div>
+          <ul class="meta-row">
+            <li><strong>0đ</strong><span>Miễn phí</span></li>
+            <li><strong>0s</strong><span>Không đăng ký</span></li>
+            <li><strong>∞</strong><span>Làm lại không giới hạn</span></li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <object class="hero-svg" type="image/svg+xml" data="assets/hero-sakura.svg"></object>
+        </div>
       </section>
 
-      <ul class="features">
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-restart" /></svg>
-          Trộn câu hỏi và trộn đáp án mỗi lần làm.
-        </li>
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye" /></svg>
-          Hiển thị nghĩa từ vựng sau khi trả lời, bỏ qua hoặc hiện đáp án.
-        </li>
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-target" /></svg>
-          Thống kê đúng/sai, xem lại câu sai, làm lại.
-        </li>
-        <li>
-          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-flag-jp" /></svg>
-          Phím tắt: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> · <kbd>←</kbd> <kbd>→</kbd> ·
-          <kbd>Space</kbd> (bỏ qua) · <kbd>R</kbd> (hiện đáp án).
-        </li>
-      </ul>
+      <div class="wave-divider" aria-hidden="true">
+        <img src="assets/wave.svg" alt="" />
+      </div>
 
-      <footer>Được dựng từ bộ câu hỏi tiếng Nhật · 12 chủ đề</footer>
+      <section class="topics" aria-label="Chủ đề">
+        <header class="section-head">
+          <h2>Chủ đề trong bộ đề</h2>
+          <p id="topicSummary">Đang tải…</p>
+        </header>
+        <ul class="topic-chips" id="topicChips"></ul>
+      </section>
+
+      <section class="features" aria-label="Tính năng">
+        <header class="section-head">
+          <h2>Tính năng nổi bật</h2>
+        </header>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" style="--icon-bg:#fce7eb">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-restart" /></svg>
+            </span>
+            <h3>Trộn ngẫu nhiên</h3>
+            <p>Câu hỏi và đáp án được xáo trộn mỗi lần làm để bạn không nhớ vị trí.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" style="--icon-bg:#e6f5ec">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye" /></svg>
+            </span>
+            <h3>Hiện nghĩa từ vựng</h3>
+            <p>Sau khi trả lời, hệ thống hiện ngay nghĩa tiếng Việt kèm cách đọc.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" style="--icon-bg:#fdf0d8">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-target" /></svg>
+            </span>
+            <h3>Thống kê & xem lại</h3>
+            <p>Đếm đúng/sai theo thời gian thực, xem lại câu sai và làm lại.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" style="--icon-bg:#eaf0ff">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-flag-jp" /></svg>
+            </span>
+            <h3>Phím tắt tiện dụng</h3>
+            <p>A B C D để chọn, ← → để chuyển câu, Space bỏ qua, R hiện đáp án.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="preview" id="preview" aria-label="Câu mẫu">
+        <header class="section-head">
+          <h2>Một câu trong bộ đề</h2>
+          <p>Câu thật 100% từ bộ 353 câu.</p>
+        </header>
+        <article class="preview-card" id="previewCard">
+          <div class="preview-head">
+            <span class="q-pill" id="previewPill">Câu mẫu</span>
+            <span class="q-topic" id="previewTopic"></span>
+          </div>
+          <div class="q-text" id="previewText"></div>
+          <ol class="preview-opts" id="previewOpts"></ol>
+          <div class="preview-foot">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sparkle" /></svg>
+            <span id="previewMean"></span>
+          </div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          <span>Sakura Vocab</span> · 353 câu từ vựng tiếng Nhật ·
+          <a href="https://github.com/ngnhha1113/NT_onthi_thang8" target="_blank" rel="noopener">Mã nguồn trên GitHub</a>
+        </p>
+      </footer>
     </main>
 
     <script src="data/questions.js"></script>
     <script>
       (function () {
-        var btn = document.getElementById("startBtn");
-        var count = document.getElementById("qCount");
         var list = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : [];
-        if (list.length) {
-          var topics = {};
-          for (var i = 0; i < list.length; i++) {
-            var t = list[i].topic || "(không rõ)";
-            topics[t] = (topics[t] || 0) + 1;
-          }
-          count.textContent =
-            list.length + " câu hỏi · " + Object.keys(topics).length + " chủ đề";
-        } else {
-          count.textContent =
-            "Chưa có dữ liệu. Hãy chạy python scripts/build_quiz.py.";
-          btn.disabled = true;
+        var countEl = document.getElementById("heroCount");
+        var summaryEl = document.getElementById("topicSummary");
+        var chipsEl = document.getElementById("topicChips");
+        var pillEl = document.getElementById("previewPill");
+        var topicEl = document.getElementById("previewTopic");
+        var textEl = document.getElementById("previewText");
+        var optsEl = document.getElementById("previewOpts");
+        var meanEl = document.getElementById("previewMean");
+        var ctaBtn = document.querySelector(".top-cta");
+        var heroBtn = document.querySelector(".hero .btn.primary");
+
+        if (!list.length) {
+          if (countEl) countEl.textContent = "Chưa có dữ liệu";
+          if (summaryEl) summaryEl.textContent = "Chạy python scripts/build_quiz.py để sinh.";
+          if (chipsEl)
+            chipsEl.innerHTML =
+              '<li class="topic-chip muted">Chưa có dữ liệu.</li>';
+          if (textEl) textEl.textContent = "Chưa có câu mẫu.";
+          if (optsEl) optsEl.innerHTML = "";
+          if (meanEl) meanEl.textContent = "";
+          [ctaBtn, heroBtn].forEach(function (b) {
+            if (!b) return;
+            b.setAttribute("aria-disabled", "true");
+            b.addEventListener("click", function (e) {
+              e.preventDefault();
+            });
+          });
+          return;
         }
-        btn.addEventListener("click", function () {
-          window.location.href = "quiz.html";
+
+        var topics = {};
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i].topic || "(không rõ)";
+          topics[t] = (topics[t] || 0) + 1;
+        }
+        var topicKeys = Object.keys(topics).sort(function (a, b) {
+          return topics[b] - topics[a];
         });
+
+        if (countEl)
+          countEl.textContent =
+            list.length +
+            " câu hỏi · " +
+            topicKeys.length +
+            " chủ đề";
+        if (summaryEl)
+          summaryEl.textContent =
+            "Từ tiền bạc đến đời sống thường ngày — bấm vào bài làm để luyện ngay.";
+
+        if (chipsEl) {
+          chipsEl.innerHTML = topicKeys
+            .map(function (t) {
+              return (
+                '<li class="topic-chip"><span class="t">' +
+                escapeHtml(t) +
+                '</span><span class="c">' +
+                topics[t] +
+                "</span></li>"
+              );
+            })
+            .join("");
+        }
+
+        var idx = Math.floor(Math.random() * list.length);
+        var q = list[idx];
+        if (pillEl) pillEl.textContent = "Câu mẫu";
+        if (topicEl) topicEl.textContent = q.topic;
+        if (textEl) textEl.textContent = q.q;
+        if (optsEl) {
+          optsEl.innerHTML = q.opts
+            .map(function (text, k) {
+              var letter = ["A", "B", "C", "D"][k];
+              var isAns = letter === q.a;
+              return (
+                '<li class="' +
+                (isAns ? "ans" : "") +
+                '"><span class="l">' +
+                letter +
+                '</span><span class="t">' +
+                escapeHtml(text) +
+                "</span>" +
+                (isAns
+                  ? '<span class="tag">Đáp án đúng</span>'
+                  : "") +
+                "</li>"
+              );
+            })
+            .join("");
+        }
+        if (meanEl) meanEl.textContent = q.mean;
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
       })();
     </script>
   </body>

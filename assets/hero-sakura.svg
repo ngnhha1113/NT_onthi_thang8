@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 520" role="img" aria-label="Trang trí hoa anh đào">
+  <defs>
+    <linearGradient id="branch" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5c2e0c"/>
+      <stop offset="100%" stop-color="#8b5a3c"/>
+    </linearGradient>
+    <radialGradient id="petal" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#fce7eb"/>
+      <stop offset="100%" stop-color="#f5b8c2"/>
+    </radialGradient>
+    <symbol id="sakura" viewBox="-40 -40 80 80">
+      <g>
+        <g fill="url(#petal)" stroke="#c8334e" stroke-width="1" opacity="0.95">
+          <ellipse cx="0" cy="-16" rx="11" ry="16"/>
+          <ellipse cx="0" cy="-16" rx="11" ry="16" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-16" rx="11" ry="16" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-16" rx="11" ry="16" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-16" rx="11" ry="16" transform="rotate(288)"/>
+        </g>
+        <g stroke="#c8334e" stroke-width="1.4" stroke-linecap="round">
+          <line x1="0" y1="-2" x2="0" y2="-10"/>
+          <line x1="0" y1="-2" x2="7" y2="-7"/>
+          <line x1="0" y1="-2" x2="-7" y2="-7"/>
+          <line x1="0" y1="-2" x2="5" y2="-10"/>
+          <line x1="0" y1="-2" x2="-5" y2="-10"/>
+        </g>
+        <circle r="3" fill="#c8334e"/>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="-10 -10 20 20">
+      <path d="M 0 -8 Q 6 -2, 0 8 Q -6 -2, 0 -8 Z" fill="#7ea86b" opacity="0.85"/>
+    </symbol>
+  </defs>
+
+  <!-- Soft background sun -->
+  <circle cx="360" cy="120" r="110" fill="#fce7eb" opacity="0.6"/>
+  <circle cx="360" cy="120" r="70" fill="#f5b8c2" opacity="0.35"/>
+
+  <!-- Main branch -->
+  <path d="M 60 500 Q 140 400, 180 320 Q 230 230, 320 150 T 430 60"
+        fill="none" stroke="url(#branch)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Twigs -->
+  <path d="M 200 300 Q 170 280, 130 270" fill="none" stroke="url(#branch)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 280 200 Q 310 180, 340 165" fill="none" stroke="url(#branch)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 350 110 Q 380 95, 410 90" fill="none" stroke="url(#branch)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Leaves -->
+  <use href="#leaf" x="140" y="278" width="14" height="14"/>
+  <use href="#leaf" x="320" y="158" width="16" height="16" transform="rotate(30 328 167)"/>
+  <use href="#leaf" x="220" y="245" width="14" height="14" transform="rotate(-20 227 252)"/>
+
+  <!-- Sakura flowers -->
+  <use href="#sakura" x="430" y="60" width="80" height="80"/>
+  <use href="#sakura" x="340" y="165" width="62" height="62"/>
+  <use href="#sakura" x="280" y="200" width="48" height="48"/>
+  <use href="#sakura" x="180" y="320" width="72" height="72"/>
+  <use href="#sakura" x="130" y="270" width="46" height="46"/>
+  <use href="#sakura" x="80" y="430" width="38" height="38"/>
+
+  <!-- Falling petals -->
+  <g fill="#fce7eb" stroke="#c8334e" stroke-width="0.8" opacity="0.9">
+    <ellipse cx="100" cy="380" rx="6" ry="9" transform="rotate(20 100 380)"/>
+    <ellipse cx="380" cy="320" rx="5" ry="8" transform="rotate(-15 380 320)"/>
+    <ellipse cx="60" cy="280" rx="4" ry="7" transform="rotate(45 60 280)"/>
+    <ellipse cx="420" cy="260" rx="5" ry="8" transform="rotate(-30 420 260)"/>
+    <ellipse cx="250" cy="450" rx="5" ry="8" transform="rotate(60 250 450)"/>
+  </g>
+</svg>
