@@ -1,0 +1,23 @@
+# Build artefacts
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Excel lock files
+~$*.xlsx
+~$*.xlsb
+~$*.docx
+
+# Generated questions data (regenerate via `python scripts/build_quiz.py`)
+data/questions.js
+
+# Optional local backup of Excel
+*.bak
+
+# Local PDF reference scans
+NT_onthi.pdf/
