@@ -1,10 +1,8 @@
 (function () {
   "use strict";
 
-  const QUESTIONS = window.QUESTIONS || [];
-
   const els = {
-    modeBar: document.querySelector(".mode-bar"),
+    loader: document.getElementById("loader"),
     quiz: document.getElementById("quiz"),
     done: document.getElementById("done"),
     review: document.getElementById("review"),
@@ -15,6 +13,8 @@
     statWrong: document.getElementById("statWrong"),
     statScore: document.getElementById("statScore"),
     progressBar: document.getElementById("progressBar"),
+    progressPct: document.getElementById("progressPct"),
+    progressWrap: document.querySelector(".progress"),
 
     qPill: document.getElementById("qPill"),
     qTopic: document.getElementById("qTopic"),
@@ -30,7 +30,12 @@
     btnJump: document.getElementById("btnJump"),
     btnFinish: document.getElementById("btnFinish"),
 
+    mbPrev: document.getElementById("mbPrev"),
+    mbSkip: document.getElementById("mbSkip"),
+    mbNext: document.getElementById("mbNext"),
+
     donePct: document.getElementById("donePct"),
+    doneMessage: document.getElementById("doneMessage"),
     doneDone: document.getElementById("doneDone"),
     doneRight: document.getElementById("doneRight"),
     doneWrong: document.getElementById("doneWrong"),
@@ -44,6 +49,8 @@
     modeQuizBtn: document.getElementById("modeQuizBtn"),
     modeReviewBtn: document.getElementById("modeReviewBtn"),
     modeRestartBtn: document.getElementById("modeRestartBtn"),
+
+    card: document.querySelector("#quiz .card"),
   };
 
   const state = {
@@ -51,7 +58,6 @@
     data: [],
     idx: 0,
     answers: [],
-    choice: [],
     done: false,
     quizActive: true,
     reviewFilter: "all",
@@ -70,15 +76,13 @@
   function shuffleOpts(item) {
     const order = [0, 1, 2, 3];
     shuffleInPlace(order);
-    const newOpts = order.map((i) => item.opts[i]);
-    const newA = ["A", "B", "C", "D"][order.indexOf(item.a.charCodeAt(0) - 65)];
-    item.opts = newOpts;
-    item.a = newA;
+    item.opts = order.map((i) => item.opts[i]);
+    item.a = ["A", "B", "C", "D"][order.indexOf(item.a.charCodeAt(0) - 65)];
     return item;
   }
 
   function buildSession() {
-    state.baseData = QUESTIONS.map((q) => ({
+    state.baseData = window.QUESTIONS.map((q) => ({
       stt: q.stt,
       topic: q.topic,
       q: q.q,
@@ -91,96 +95,8 @@
     state.data.forEach(shuffleOpts);
     state.idx = 0;
     state.answers = new Array(state.data.length).fill(null);
-    state.choice = new Array(state.data.length).fill(null);
     state.done = false;
     state.quizActive = true;
-  }
-
-  function updateStats() {
-    const total = state.data.length;
-    let answered = 0;
-    let correct = 0;
-    let wrong = 0;
-    let skip = 0;
-    for (let i = 0; i < total; i++) {
-      const a = state.answers[i];
-      if (a === null) continue;
-      if (a === "skip") {
-        skip += 1;
-        continue;
-      }
-      answered += 1;
-      if (a === state.data[i].a) correct += 1;
-      else wrong += 1;
-    }
-    els.statTotal.textContent = total;
-    els.statDone.textContent = answered + skip;
-    els.statRight.textContent = correct;
-    els.statWrong.textContent = wrong;
-    const pct = total ? Math.round((100 * correct) / total) : 0;
-    els.statScore.textContent = pct + "%";
-    const pctDone = total ? Math.round((100 * (state.idx + 1)) / total) : 0;
-    els.progressBar.style.width = pctDone + "%";
-  }
-
-  function showFeedback(q, ans) {
-    const correctOpt = q.opts[q.a.charCodeAt(0) - 65];
-    let label = "";
-    let klass = "";
-    let html = "";
-    if (ans === null) {
-      return;
-    }
-    if (ans === "skip") {
-      klass = "skip show";
-      label = "Đã bỏ qua";
-      html =
-        '<div class="label">' +
-        label +
-        "</div>" +
-        '<div class="ans-text">Đáp án đúng: ' +
-        q.a +
-        " — " +
-        escapeHtml(correctOpt) +
-        "</div>" +
-        '<div class="mean">Nghĩa: ' +
-        escapeHtml(q.mean) +
-        "</div>";
-    } else if (ans === q.a) {
-      klass = "good show";
-      label = "Chính xác!";
-      html =
-        '<div class="label">' +
-        label +
-        " Đáp án " +
-        q.a +
-        " — " +
-        escapeHtml(correctOpt) +
-        "</div>" +
-        '<div class="mean">Nghĩa: ' +
-        escapeHtml(q.mean) +
-        "</div>";
-    } else {
-      klass = "bad show";
-      const chosenText = q.opts[ans.charCodeAt(0) - 65] || "(rỗng)";
-      label = "Sai. Bạn chọn " + ans + ".";
-      html =
-        '<div class="label">' +
-        label +
-        " Đáp án đúng: " +
-        q.a +
-        " — " +
-        escapeHtml(correctOpt) +
-        "</div>" +
-        '<div class="ans-text">Bạn chọn: ' +
-        escapeHtml(chosenText) +
-        "</div>" +
-        '<div class="mean">Nghĩa: ' +
-        escapeHtml(q.mean) +
-        "</div>";
-    }
-    els.feedback.className = "feedback " + klass;
-    els.feedback.innerHTML = html;
   }
 
   function escapeHtml(s) {
@@ -201,34 +117,146 @@
     });
   }
 
+  function countStats() {
+    const total = state.data.length;
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+    let skip = 0;
+    for (let i = 0; i < total; i++) {
+      const a = state.answers[i];
+      if (a === null) continue;
+      if (a === "skip") {
+        skip += 1;
+        continue;
+      }
+      answered += 1;
+      if (a === state.data[i].a) correct += 1;
+      else wrong += 1;
+    }
+    return { total, answered, correct, wrong, skip };
+  }
+
+  function updateStats() {
+    const s = countStats();
+    els.statTotal.textContent = s.total;
+    els.statDone.textContent = s.answered + s.skip;
+    els.statRight.textContent = s.correct;
+    els.statWrong.textContent = s.wrong;
+    const pct = s.total ? Math.round((100 * s.correct) / s.total) : 0;
+    els.statScore.textContent = pct + "%";
+    const pctDone = s.total
+      ? Math.round((100 * (state.idx + 1)) / s.total)
+      : 0;
+    els.progressBar.style.width = pctDone + "%";
+    els.progressPct.textContent = pctDone + "%";
+    if (els.progressWrap) {
+      els.progressWrap.setAttribute("aria-valuenow", String(pctDone));
+    }
+  }
+
+  function svgUse(id) {
+    return (
+      '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#' +
+      id +
+      '"/></svg>'
+    );
+  }
+
+  function showFeedback(q, ans) {
+    const correctOpt = q.opts[q.a.charCodeAt(0) - 65];
+    let klass = "";
+    let html = "";
+
+    if (ans === "skip") {
+      klass = "skip show";
+      html =
+        '<div class="head">' +
+        svgUse("i-warning") +
+        "Đã bỏ qua</div>" +
+        '<div class="ans-text">Đáp án đúng: ' +
+        q.a +
+        " — " +
+        escapeHtml(correctOpt) +
+        "</div>" +
+        '<div class="mean">' +
+        escapeHtml(q.mean) +
+        "</div>";
+    } else if (ans === q.a) {
+      klass = "good show";
+      html =
+        '<div class="head">' +
+        svgUse("i-check") +
+        "Chính xác! Đáp án " +
+        q.a +
+        " — " +
+        escapeHtml(correctOpt) +
+        "</div>" +
+        '<div class="mean">' +
+        escapeHtml(q.mean) +
+        "</div>";
+    } else {
+      klass = "bad show";
+      const chosenText = q.opts[ans.charCodeAt(0) - 65] || "(rỗng)";
+      html =
+        '<div class="head">' +
+        svgUse("i-cross") +
+        "Sai. Bạn chọn " +
+        ans +
+        ".</div>" +
+        '<div class="ans-text">Bạn chọn: ' +
+        escapeHtml(chosenText) +
+        " · Đáp án đúng: " +
+        q.a +
+        " — " +
+        escapeHtml(correctOpt) +
+        "</div>" +
+        '<div class="mean">' +
+        escapeHtml(q.mean) +
+        "</div>";
+    }
+
+    els.feedback.className = "feedback " + klass;
+    els.feedback.innerHTML = html;
+  }
+
   function render() {
     const q = state.data[state.idx];
     if (!q) return;
     const total = state.data.length;
+    const answered = state.answers[state.idx];
+
     els.qPill.textContent = "Câu " + (state.idx + 1) + " / " + total;
-    els.qTopic.textContent = "Chủ đề: " + q.topic;
+    els.qTopic.textContent = q.topic;
     els.qTopic.title = q.topic;
     els.qText.textContent = q.q;
 
-    const answered = state.answers[state.idx];
-    const buttons = [];
-    for (let k = 0; k < 4; k++) {
-      const letter = ["A", "B", "C", "D"][k];
+    const letters = ["A", "B", "C", "D"];
+    const buttons = letters.map(function (letter, k) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "opt";
       btn.dataset.k = letter;
+      btn.setAttribute("aria-keyshortcuts", letter);
       btn.innerHTML =
         '<span class="letter">' +
         letter +
-        "</span><span class=\"text\">" +
+        "</span>" +
+        '<span class="text">' +
         escapeHtml(q.opts[k]) +
+        "</span>" +
+        '<span class="check-mark">' +
+        svgUse("i-check") +
+        "</span>" +
+        '<span class="cross-mark">' +
+        svgUse("i-cross") +
         "</span>";
       btn.addEventListener("click", function () {
         pick(letter);
       });
-      buttons.push(btn);
-    }
+      return btn;
+    });
+
     els.opts.innerHTML = "";
     buttons.forEach(function (b) {
       els.opts.appendChild(b);
@@ -238,7 +266,8 @@
       buttons.forEach(function (b) {
         b.disabled = true;
         if (b.dataset.k === q.a) b.classList.add("correct");
-        if (b.dataset.k === answered && answered !== q.a) b.classList.add("wrong");
+        if (b.dataset.k === answered && answered !== q.a)
+          b.classList.add("wrong");
       });
       showFeedback(q, answered);
     } else {
@@ -248,6 +277,13 @@
 
     els.btnPrev.disabled = state.idx === 0;
     els.btnNext.disabled = state.idx >= total - 1;
+    if (els.mbPrev) els.mbPrev.disabled = state.idx === 0;
+    if (els.mbNext) els.mbNext.disabled = state.idx >= total - 1;
+
+    const skipBlocked = answered !== null;
+    els.btnSkip.disabled = skipBlocked;
+    if (els.mbSkip) els.mbSkip.disabled = skipBlocked;
+
     els.jumpInput.value = state.idx + 1;
     els.jumpInput.max = total;
     updateStats();
@@ -256,21 +292,37 @@
   function pick(letter) {
     if (state.answers[state.idx] !== null) return;
     state.answers[state.idx] = letter;
-    state.choice[state.idx] = letter;
     render();
+    focusNextIfPossible();
   }
 
   function skipQ() {
-    if (state.answers[state.idx] === null) {
-      state.answers[state.idx] = "skip";
-      render();
-    }
+    if (state.answers[state.idx] !== null) return;
+    state.answers[state.idx] = "skip";
+    render();
+    focusNextIfPossible();
   }
 
   function reveal() {
-    if (state.answers[state.idx] === null) {
-      state.answers[state.idx] = "skip";
-      render();
+    if (state.answers[state.idx] !== null) return;
+    state.answers[state.idx] = "skip";
+    render();
+    focusNextIfPossible();
+  }
+
+  function focusNextIfPossible() {
+    if (state.idx >= state.data.length - 1) return;
+    const target = window.matchMedia("(max-width: 600px)").matches
+      ? els.mbNext
+      : els.btnNext;
+    if (target && !target.disabled) {
+      setTimeout(function () {
+        try {
+          target.focus({ preventScroll: true });
+        } catch (e) {
+          target.focus();
+        }
+      }, 60);
     }
   }
 
@@ -283,37 +335,64 @@
 
   function jumpTo(n) {
     const total = state.data.length;
-    const target = Math.max(1, Math.min(total, parseInt(n, 10) || 1));
+    const v = parseInt(n, 10);
+    if (!Number.isFinite(v)) return;
+    const target = Math.max(1, Math.min(total, v));
     state.idx = target - 1;
     render();
+    smoothScrollToCard();
+  }
+
+  function smoothScrollToCard() {
+    if (!els.card) return;
+    const reduce =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.card.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
   }
 
   function finish() {
-    state.done = true;
-    const total = state.data.length;
-    let correct = 0;
-    let wrong = 0;
-    let skip = 0;
-    let answered = 0;
-    for (let i = 0; i < total; i++) {
-      const a = state.answers[i];
-      if (a === null) continue;
-      if (a === "skip") {
-        skip += 1;
-        continue;
-      }
-      answered += 1;
-      if (a === state.data[i].a) correct += 1;
-      else wrong += 1;
+    const s = countStats();
+    const unanswered = s.total - s.answered - s.skip;
+    if (unanswered > 0) {
+      const ok = window.confirm(
+        "Còn " +
+          unanswered +
+          " câu chưa làm. Bạn vẫn muốn kết thúc và xem điểm?"
+      );
+      if (!ok) return;
     }
-    const pct = total ? Math.round((100 * correct) / total) : 0;
+    state.done = true;
+    const pct = s.total ? Math.round((100 * s.correct) / s.total) : 0;
     els.donePct.textContent = pct + "%";
-    els.doneDone.textContent = answered + skip;
-    els.doneRight.textContent = correct;
-    els.doneWrong.textContent = wrong;
-    els.doneSkip.textContent = skip;
-
+    els.doneMessage.innerHTML = buildMessage(pct);
+    els.doneDone.textContent = s.answered + s.skip;
+    els.doneRight.textContent = s.correct;
+    els.doneWrong.textContent = s.wrong;
+    els.doneSkip.textContent = s.skip;
     setMode("done");
+  }
+
+  function buildMessage(pct) {
+    let text = "";
+    let icon = "i-sparkle";
+    if (pct >= 90) {
+      text = "Xuất sắc! Bạn nắm rất vững.";
+      icon = "i-check";
+    } else if (pct >= 75) {
+      text = "Tốt! Còn chút ít cần ôn thêm.";
+      icon = "i-sparkle";
+    } else if (pct >= 50) {
+      text = "Tạm ổn. Nên luyện thêm vài vòng.";
+      icon = "i-eye";
+    } else {
+      text = "Ôn lại nhé, bạn sẽ tiến bộ nhanh thôi!";
+      icon = "i-warning";
+    }
+    return svgUse(icon) + "<span>" + text + "</span>";
   }
 
   function restart() {
@@ -356,7 +435,13 @@
           const letter = ["A", "B", "C", "D"][idx];
           let klass = "o";
           if (letter === q.a) klass += " correct";
-          if (ans && ans !== "skip" && letter === ans && ans !== q.a) klass += " picked";
+          if (
+            ans &&
+            ans !== "skip" &&
+            letter === ans &&
+            ans !== q.a
+          )
+            klass += " picked";
           return (
             '<div class="' +
             klass +
@@ -377,23 +462,41 @@
           : status === "sk"
           ? "Bỏ qua"
           : "Chưa làm";
-      const statusClass = status === "ok" ? "ok" : status === "no" ? "no" : status === "sk" ? "sk" : "un";
+      const statusIcon =
+        status === "ok"
+          ? "i-check"
+          : status === "no"
+          ? "i-cross"
+          : status === "sk"
+          ? "i-warning"
+          : "i-eye";
+      const statusClass =
+        status === "ok"
+          ? "ok"
+          : status === "no"
+          ? "no"
+          : status === "sk"
+          ? "sk"
+          : "un";
 
       items.push(
-        '<div class="review-item">' +
-          '<div class="row"><div class="q-pill">Câu ' +
+        '<article class="review-item">' +
+          '<div class="row">' +
+          '<span class="q-pill">Câu ' +
           (i + 1) +
           " / " +
           total +
-          "</div>" +
-          '<div class="q-topic">' +
+          "</span>" +
+          '<span class="q-topic">' +
           escapeHtml(q.topic) +
-          "</div>" +
-          '<div class="status ' +
+          "</span>" +
+          '<span class="status ' +
           statusClass +
           '">' +
+          svgUse(statusIcon) +
           statusLabel +
-          "</div></div>" +
+          "</span>" +
+          "</div>" +
           '<div class="q">' +
           escapeHtml(q.q) +
           "</div>" +
@@ -403,7 +506,7 @@
           '<div class="mean">Nghĩa: ' +
           escapeHtml(q.mean) +
           "</div>" +
-          "</div>"
+          "</article>"
       );
     }
     els.reviewList.innerHTML =
@@ -431,14 +534,30 @@
         jumpTo(els.jumpInput.value);
       }
     });
+
+    if (els.mbPrev) {
+      els.mbPrev.addEventListener("click", function () {
+        go(-1);
+      });
+    }
+    if (els.mbNext) {
+      els.mbNext.addEventListener("click", function () {
+        go(1);
+      });
+    }
+    if (els.mbSkip) {
+      els.mbSkip.addEventListener("click", skipQ);
+    }
+
     els.btnRestart.addEventListener("click", restart);
     els.btnReview.addEventListener("click", function () {
-      state.reviewFilter = "all";
+      state.reviewFilter = "no";
       Array.from(els.reviewFilter.querySelectorAll("button")).forEach(function (b) {
-        b.classList.toggle("active", b.dataset.f === "all");
+        b.classList.toggle("active", b.dataset.f === "no");
       });
       setMode("review");
     });
+
     els.modeQuizBtn.addEventListener("click", function () {
       setMode("quiz");
     });
@@ -464,33 +583,72 @@
     document.addEventListener("keydown", function (e) {
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (!state.quizActive) return;
-      const k = e.key.toLowerCase();
+      const k = (e.key || "").toLowerCase();
+
       if (k === "a" || k === "b" || k === "c" || k === "d") {
+        e.preventDefault();
         pick(k.toUpperCase());
-      } else if (e.key === "ArrowLeft") {
+        return;
+      }
+      if (k >= "1" && k <= "4") {
+        e.preventDefault();
+        const letters = ["A", "B", "C", "D"];
+        pick(letters[parseInt(k, 10) - 1]);
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
         go(-1);
-      } else if (e.key === "ArrowRight") {
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
         go(1);
-      } else if (e.key === " " || k === "spacebar") {
+        return;
+      }
+      if (e.key === " " || k === "spacebar") {
         e.preventDefault();
         skipQ();
-      } else if (k === "r") {
+        return;
+      }
+      if (k === "r") {
+        e.preventDefault();
         reveal();
+        return;
+      }
+      if (e.key === "Enter") {
+        const ans = state.answers[state.idx];
+        if (ans !== null && state.idx < state.data.length - 1) {
+          e.preventDefault();
+          go(1);
+        }
       }
     });
   }
 
   function init() {
-    if (!QUESTIONS.length) {
-      els.quiz.innerHTML =
-        '<div class="empty">Chưa có dữ liệu câu hỏi. Hãy chạy <code>python scripts/build_quiz.py</code>.</div>';
+    if (
+      !Array.isArray(window.QUESTIONS) ||
+      window.QUESTIONS.length === 0
+    ) {
+      els.loader.innerHTML =
+        '<div class="loader"><div class="empty">' +
+        "Chưa có dữ liệu câu hỏi. Hãy chạy <code>python scripts/build_quiz.py</code> rồi tải lại trang." +
+        "</div></div>";
+      els.quiz.classList.remove("active");
+      els.loader.classList.add("active");
       return;
     }
+    els.loader.classList.remove("active");
     buildSession();
     bindEvents();
     setMode("quiz");
     render();
   }
 
-  init();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

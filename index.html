@@ -3,31 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="#c8334e" />
+    <meta name="description" content="Ôn thi từ vựng tiếng Nhật theo chủ đề, trắc nghiệm có hiển thị nghĩa." />
     <title>Ôn thi từ vựng tiếng Nhật</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <main class="landing">
-      <h1>Ôn thi từ vựng tiếng Nhật</h1>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="assets/icons.svg#i-cherry" /></svg>
+        </span>
+        <h1>Ôn thi từ vựng tiếng Nhật</h1>
+      </div>
       <p>
-        Trắc nghiệm theo chủ đề, có hiển thị nghĩa từ vựng. Không cần mật khẩu,
-        dùng được trên máy tính và điện thoại.
+        Trắc nghiệm theo chủ đề, có hiển thị nghĩa từ vựng sau khi trả lời.
+        Dùng được trên máy tính và điện thoại.
       </p>
 
-      <div class="card-hero">
-        <span class="pill">Sẵn sàng</span>
+      <section class="card-hero">
+        <span class="pill">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-sparkle" /></svg>
+          Sẵn sàng
+        </span>
         <h2>Bắt đầu làm bài</h2>
-        <div class="count" id="qCount">Đang tải số câu hỏi…</div>
-        <button id="startBtn" type="button">Vào làm bài</button>
-      </div>
+        <div class="count" id="qCount">Đang tải dữ liệu…</div>
+        <button id="startBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right" /></svg>
+          Vào làm bài
+        </button>
+      </section>
 
       <ul class="features">
-        <li>Trộn câu hỏi và trộn đáp án mỗi lần làm.</li>
-        <li>Hiển thị nghĩa từ vựng sau khi trả lời, bỏ qua hoặc hiện đáp án.</li>
-        <li>Thống kê đúng/sai, xem lại câu sai, làm lại.</li>
-        <li>Phím tắt: A B C D · ← → · Space (bỏ qua) · R (hiện đáp án).</li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-restart" /></svg>
+          Trộn câu hỏi và trộn đáp án mỗi lần làm.
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye" /></svg>
+          Hiển thị nghĩa từ vựng sau khi trả lời, bỏ qua hoặc hiện đáp án.
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-target" /></svg>
+          Thống kê đúng/sai, xem lại câu sai, làm lại.
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-flag-jp" /></svg>
+          Phím tắt: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> · <kbd>←</kbd> <kbd>→</kbd> ·
+          <kbd>Space</kbd> (bỏ qua) · <kbd>R</kbd> (hiện đáp án).
+        </li>
       </ul>
+
+      <footer>Được dựng từ bộ câu hỏi tiếng Nhật · 12 chủ đề</footer>
     </main>
 
     <script src="data/questions.js"></script>
@@ -35,15 +63,19 @@
       (function () {
         var btn = document.getElementById("startBtn");
         var count = document.getElementById("qCount");
-        var total = (window.QUESTIONS || []).length;
-        if (total) {
-          count.textContent = total + " câu hỏi · 12 chủ đề";
+        var list = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : [];
+        if (list.length) {
+          var topics = {};
+          for (var i = 0; i < list.length; i++) {
+            var t = list[i].topic || "(không rõ)";
+            topics[t] = (topics[t] || 0) + 1;
+          }
+          count.textContent =
+            list.length + " câu hỏi · " + Object.keys(topics).length + " chủ đề";
         } else {
           count.textContent =
             "Chưa có dữ liệu. Hãy chạy python scripts/build_quiz.py.";
           btn.disabled = true;
-          btn.style.opacity = "0.5";
-          btn.style.cursor = "not-allowed";
         }
         btn.addEventListener("click", function () {
           window.location.href = "quiz.html";
