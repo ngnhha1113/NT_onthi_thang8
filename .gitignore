@@ -13,9 +13,6 @@ Thumbs.db
 ~$*.xlsb
 ~$*.docx
 
-# Generated questions data (regenerate via `python scripts/build_quiz.py`)
-data/questions.js
-
 # Optional local backup of Excel
 *.bak
 
