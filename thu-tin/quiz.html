@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b365d" />
+    <meta name="description" content="Trắc nghiệm Thư tín thương mại tiếng Nhật: 43 câu từ PPT buổi 3–6 và sách, có giải thích, trộn câu, xem lại." />
+    <title>Trắc nghiệm Thư tín thương mại · 43 câu</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="../assets/thu-tin.css" />
+  </head>
+  <body class="thu-tin">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="../assets/icons.svg#i-mail" /></svg>
+        </span>
+        <h1>Trắc nghiệm Thư tín thương mại</h1>
+      </div>
+      <span class="sub">A B C D · ← → · Space · R</span>
+      <a class="back-btn" href="index.html" aria-label="Về trang Thư tín">
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-home" /></svg>
+        <span class="label">Thư tín</span>
+      </a>
+    </header>
+
+    <nav class="mode-bar" aria-label="Chế độ">
+      <button type="button" id="modeQuizBtn" class="active">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="../assets/icons.svg#i-target" /></svg>
+        Làm bài
+      </button>
+      <button type="button" id="modeReviewBtn">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="../assets/icons.svg#i-grid" /></svg>
+        Xem tất cả
+      </button>
+      <button type="button" id="modeRestartBtn">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="../assets/icons.svg#i-restart" /></svg>
+        Bắt đầu lại
+      </button>
+    </nav>
+
+    <main>
+      <section id="loader" class="section">
+        <div class="loader" role="status" aria-live="polite">
+          <div class="ring" aria-hidden="true"></div>
+          <div>Đang tải dữ liệu câu hỏi…</div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section active">
+        <div class="stats" aria-label="Thống kê">
+          <div class="cell"><span class="v" id="statTotal">0</span><span class="k">Câu hỏi</span></div>
+          <div class="cell"><span class="v" id="statDone">0</span><span class="k">Đã làm</span></div>
+          <div class="cell"><span class="v" id="statRight">0</span><span class="k">Đúng</span></div>
+          <div class="cell"><span class="v" id="statWrong">0</span><span class="k">Sai</span></div>
+          <div class="cell score"><span class="v" id="statScore">0%</span><span class="k">Điểm</span></div>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressBar"></div>
+          </div>
+          <span class="pct" id="progressPct">0%</span>
+        </div>
+
+        <article class="card" aria-live="polite">
+          <div class="q-head">
+            <span class="q-pill" id="qPill">Câu 0 / 0</span>
+            <span class="q-topic" id="qTopic"></span>
+          </div>
+          <div class="q-text" id="qText"></div>
+          <div class="opts" id="opts"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+
+          <div class="actions">
+            <button type="button" id="btnPrev">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow-left" /></svg>
+              Trước
+            </button>
+            <button type="button" id="btnReveal">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-eye" /></svg>
+              Hiện đáp án
+            </button>
+            <button type="button" id="btnSkip">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-skip" /></svg>
+              Bỏ qua
+            </button>
+            <button type="button" id="btnNext" class="primary">
+              Tiếp
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow-right" /></svg>
+            </button>
+          </div>
+
+          <div class="jump">
+            <input
+              type="number"
+              id="jumpInput"
+              min="1"
+              value="1"
+              inputmode="numeric"
+              aria-label="Nhảy tới câu"
+              placeholder="Câu #"
+            />
+            <button type="button" id="btnJump">Nhảy</button>
+            <button type="button" id="btnFinish" class="ghost">Kết thúc</button>
+          </div>
+        </article>
+
+        <nav class="mobile-bar" aria-label="Điều hướng nhanh">
+          <button type="button" id="mbPrev">
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow-left" /></svg>
+            Trước
+          </button>
+          <button type="button" id="mbSkip">
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-skip" /></svg>
+            Bỏ qua
+          </button>
+          <button type="button" id="mbNext" class="primary">
+            Tiếp
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow-right" /></svg>
+          </button>
+        </nav>
+      </section>
+
+      <section id="done" class="section">
+        <div class="done-card">
+          <div class="pct-wrap">
+            <div class="pct" id="donePct">0%</div>
+            <div class="pct-label">Tỉ lệ đúng</div>
+          </div>
+          <div class="message" id="doneMessage"></div>
+
+          <div class="done-grid">
+            <div class="cell"><span class="v" id="doneDone">0</span><span class="k">Đã làm</span></div>
+            <div class="cell right"><span class="v" id="doneRight">0</span><span class="k">Đúng</span></div>
+            <div class="cell wrong"><span class="v" id="doneWrong">0</span><span class="k">Sai</span></div>
+            <div class="cell"><span class="v" id="doneSkip">0</span><span class="k">Bỏ qua</span></div>
+          </div>
+
+          <div class="done-actions">
+            <button type="button" id="btnRestart" class="primary">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-restart" /></svg>
+              Làm lại
+            </button>
+            <button type="button" id="btnReview">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-eye" /></svg>
+              Xem câu sai
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="review" class="section">
+        <div class="review-filter" id="reviewFilter" role="tablist" aria-label="Bộ lọc xem lại">
+          <button type="button" data-f="all" class="active">Tất cả</button>
+          <button type="button" data-f="no">Sai</button>
+          <button type="button" data-f="ok">Đúng</button>
+          <button type="button" data-f="sk">Bỏ qua</button>
+          <button type="button" data-f="un">Chưa làm</button>
+        </div>
+        <div id="reviewList"></div>
+      </section>
+    </main>
+
+    <script>
+      window.QUIZ_CONFIG = {
+        assetBase: "../assets/",
+        meanLabel: "Giải thích",
+        emptyMsg: "Chưa có dữ liệu câu hỏi (data/thu_tin_questions.js).",
+      };
+    </script>
+    <script src="../data/thu_tin_questions.js"></script>
+    <script src="../assets/quiz.js"></script>
+  </body>
+</html>

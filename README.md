@@ -1,15 +1,29 @@
-# Ôn thi từ vựng tiếng Nhật
+# Ôn thi tiếng Nhật (NT)
 
-Web trắc nghiệm đọc dữ liệu từ `Bo_cau_hoi_Tong_hop_Tu_vung.xlsx` (353 câu, 12 chủ đề).
-Mỗi câu có 4 lựa chọn A–D, hiển thị nghĩa từ vựng sau khi trả lời, hỗ trợ trộn câu/đáp án,
-xem lại câu sai và phím tắt.
+Web tĩnh gồm 2 side, deploy trên Vercel:
+
+1. **Từ vựng** – trắc nghiệm đọc dữ liệu từ `Bo_cau_hoi_Tong_hop_Tu_vung.xlsx` (353 câu, 12 chủ đề).
+   Mỗi câu có 4 lựa chọn A–D, hiển thị nghĩa từ vựng sau khi trả lời, hỗ trợ trộn câu/đáp án,
+   xem lại câu sai và phím tắt.
+2. **Thư tín thương mại** (`thu-tin/`) – ôn thi giữa kì ビジネスメールの書き方: trang kiến thức
+   12 phần (có furigana bật/tắt), infographic 依頼 tái sử dụng từ file HTML có sẵn, và 43 câu
+   trắc nghiệm dùng chung engine `assets/quiz.js`.
 
 ## Cấu trúc
 
-- `index.html` – trang giới thiệu, nút bắt đầu.
-- `quiz.html` – giao diện làm bài.
-- `assets/styles.css`, `assets/quiz.js` – giao diện và logic.
-- `data/questions.js` – dữ liệu câu hỏi (sinh tự động, đã được gitignore).
+- `index.html` – trang giới thiệu, nút bắt đầu, link sang side Thư tín.
+- `quiz.html` – giao diện làm bài từ vựng.
+- `assets/styles.css`, `assets/quiz.js` – giao diện và logic (quiz.js dùng chung cho cả 2 side,
+  cấu hình qua `window.QUIZ_CONFIG`: `assetBase`, `meanLabel`, `emptyMsg`; hỗ trợ 3–6 lựa chọn).
+- `assets/thu-tin.css` – theme navy/cam và style trang kiến thức cho side Thư tín.
+- `data/questions.js` – dữ liệu câu hỏi từ vựng (sinh tự động từ Excel).
+- `data/thu_tin_questions.js` – 43 câu trắc nghiệm Thư tín (Phần 10–11 của tài liệu ôn thi).
+- `thu-tin/index.html` – trang hub Thư tín thương mại.
+- `thu-tin/kien-thuc.html` – kiến thức 12 phần (ruby/furigana, mục lục dính, in được).
+- `thu-tin/quiz.html` – trắc nghiệm Thư tín.
+- `thu-tin/infographic-irai.html` – infographic カテゴリー1 依頼 (Tailwind CDN), copy từ
+  `NT Thư tín thương mại/` và thêm thanh điều hướng.
+- `NT Thư tín thương mại/` – tài liệu gốc (PDF đã gitignore, HTML infographic gốc).
 - `scripts/build_quiz.py` – đọc Excel, sinh `data/questions.js`.
 - `scripts/verify_quiz.py` – đối chiếu `data/questions.js` với Excel.
 

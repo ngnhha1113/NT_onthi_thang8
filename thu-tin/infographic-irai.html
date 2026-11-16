@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infographic 依頼 (Yêu cầu / Đề nghị) · Thư tín thương mại</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    navy: '#1B365D',
+                    cam: '#F37021',
+                    teal: '#008080',
+                    bgpage: '#F4F6F9',
+                },
+                fontFamily: {
+                    sans: ['"Be Vietnam Pro"', '"Noto Sans JP"', 'sans-serif'],
+                    jp: ['"Noto Sans JP"', '"Be Vietnam Pro"', 'sans-serif'],
+                }
+            }
+        }
+    }
+</script>
+<style>
+    @page { size: A4 portrait; margin: 10mm; }
+    body {
+        font-family: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
+        background-color: #F4F6F9;
+        color: #1e293b;
+        -webkit-font-smoothing: antialiased;
+    }
+    .jp-text {
+        font-family: 'Noto Sans JP', 'Be Vietnam Pro', sans-serif;
+    }
+    ruby rt {
+        font-size: 0.62em;
+        color: #475569;
+        font-weight: 500;
+    }
+    .bento-shadow {
+        box-shadow: 0 4px 16px -2px rgba(27, 54, 93, 0.07), 0 1px 4px -1px rgba(27, 54, 93, 0.04);
+    }
+    /* Custom Radio Option Styling */
+    .quiz-option {
+        transition: all 0.18s ease;
+    }
+    .quiz-option:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: #008080;
+        background-color: #f0fdfa;
+    }
+    .quiz-option.selected {
+        background-color: #e0f2fe;
+        border-color: #0284c7;
+        color: #0c4a6e;
+        font-weight: 700;
+        box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+    }
+    .quiz-option.correct {
+        background-color: #dcfce7 !important;
+        border-color: #16a34a !important;
+        color: #14532d !important;
+        font-weight: 700;
+    }
+    .quiz-option.wrong {
+        background-color: #fee2e2 !important;
+        border-color: #dc2626 !important;
+        color: #7f1d1d !important;
+        text-decoration: line-through;
+    }
+    @media print {
+        .no-print { display: none !important; }
+        body { background-color: #ffffff !important; padding: 0 !important; }
+        .main-container { max-width: 100% !important; padding: 0 !important; box-shadow: none !important; }
+        .bento-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        .quiz-section { break-inside: avoid; }
+    }
+</style>
+</head>
+<body class="py-4 px-3 sm:px-6 md:py-8">
+
+
+    <!-- Site nav (added for Vercel site) -->
+    <nav class="no-print max-w-5xl mx-auto mb-3 flex flex-wrap items-center gap-2 text-sm">
+        <a href="index.html" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-navy text-navy font-bold px-3 py-1.5 rounded-lg transition">&larr; Thư tín thương mại</a>
+        <a href="kien-thuc.html" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-navy text-slate-700 font-semibold px-3 py-1.5 rounded-lg transition">Kiến thức</a>
+        <a href="kien-thuc.html#p2" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-navy text-slate-700 font-semibold px-3 py-1.5 rounded-lg transition">Phần 2: 依頼のメール</a>
+        <a href="quiz.html" class="inline-flex items-center gap-1.5 bg-teal text-white font-bold px-3 py-1.5 rounded-lg hover:bg-teal-700 transition">Trắc nghiệm 43 câu</a>
+    </nav>
+    <!-- Top Floating Action Bar (Hidden on Print) -->
+    <div class="no-print max-w-5xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 bento-shadow">
+        <div class="flex items-center gap-2 text-sm text-slate-600 font-medium">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal"></span>
+            <span>Giáo trình: <strong class="text-navy jp-text">『しごとの日本語 メールの書き方編』</strong></span>
+        </div>
+        <button onclick="window.print()" class="inline-flex items-center gap-2 bg-navy hover:bg-slate-800 text-white text-sm font-bold px-4 py-2 rounded-lg transition cursor-pointer shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            In / Lưu PDF
+        </button>
+    </div>
+
+    <!-- MAIN BENTO INFOGRAPHIC CONTAINER -->
+    <main class="main-container max-w-5xl mx-auto space-y-5">
+
+        <!-- 1. HEADER BANNER -->
+        <header class="bg-navy text-white rounded-2xl p-6 sm:p-7 border-b-[6px] border-cam bento-shadow relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-300">
+                    ÔN TẬP TIẾNG NHẬT THƯƠNG MẠI • BÀI 1
+                </span>
+                <span class="bg-cam text-white text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full tracking-wide shadow-sm">
+                    カテゴリー1 • KATAGORI 1
+                </span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                <span class="jp-text text-amber-300">依頼</span> <span class="text-white/90 font-bold text-xl sm:text-3xl">(IRAI)</span> — YÊU CẦU / ĐỀ NGHỊ
+            </h1>
+            <div class="bg-white/10 border-l-4 border-cam rounded-r-xl px-4 py-3 text-sm sm:text-base text-slate-100 leading-relaxed">
+                <strong class="text-amber-300">Mục tiêu trọng tâm:</strong> Nắm vững cấu trúc và mẫu câu chuẩn để yêu cầu gửi tài liệu/báo giá <span class="font-bold text-white">(1-1)</span>, xin hoãn kỳ hạn giao hàng/thanh toán <span class="font-bold text-white">(1-2)</span>, và thúc giục gửi tài liệu/thanh toán quá hạn <span class="font-bold text-white">(1-3)</span>.
+            </div>
+        </header>
+
+        <!-- 2. QUICK METRICS STRIP (4 CARDS) -->
+        <section aria-label="Thông số nhanh" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-xl p-4 border border-slate-200 bento-shadow">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">1. Đối tượng gửi</div>
+                <div class="text-lg font-extrabold text-navy jp-text">社外 (Đối tác ngoài)</div>
+                <p class="text-xs text-slate-600 mt-1">Khách hàng, nhà cung cấp bên ngoài công ty.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-200 bento-shadow">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">2. Mức độ kính ngữ</div>
+                <div class="text-lg font-extrabold text-teal">Cao / Khiêm nhường ngữ</div>
+                <p class="text-xs text-slate-600 mt-1">Ưu tiên thể phủ định lịch sự &amp; nhún nhường.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-200 bento-shadow">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">3. Từ khóa tiêu đề</div>
+                <div class="text-lg font-extrabold text-navy jp-text">～のお願い / <span class="text-cam">(再送)</span></div>
+                <p class="text-xs text-slate-600 mt-1">Gửi lại lần 2 bắt buộc thêm <span class="jp-text font-semibold">(再送)</span>.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-200 bento-shadow">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">4. Từ đệm mở đầu</div>
+                <div class="text-base font-extrabold text-cam jp-text">恐れ入りますが / お手数ですが</div>
+                <p class="text-xs text-slate-600 mt-1">Giảm áp lực, tạo thiện cảm trước khi nhờ vả.</p>
+            </div>
+        </section>
+
+        <!-- 3. 4-STEP EMAIL STRUCTURE FLOW -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 bento-shadow">
+            <div class="flex items-center gap-2.5 pb-3 mb-4 border-b-2 border-slate-100">
+                <span class="w-7 h-7 rounded-full bg-navy text-white flex items-center justify-center font-extrabold text-sm">1</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">Sơ đồ quy trình bố cục thư 4 bước (<span class="jp-text">依頼メールの構成</span>)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5">
+                <!-- Step 1 -->
+                <div class="bg-blue-50/70 border border-blue-200 border-t-4 border-t-navy rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase text-navy bg-blue-100 px-2.5 py-0.5 rounded-md mb-2">Bước 1 • 件名 (Tiêu đề)</span>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">Nêu rõ mục đích nhờ</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Dùng cụm <strong class="jp-text text-navy">～のお願い</strong>. Nếu gửi thúc giục lần 2 với cùng tiêu đề, thêm <strong class="jp-text text-cam">(再送)</strong> ở cuối.
+                        </p>
+                    </div>
+                    <div class="mt-3 bg-white border border-blue-100 rounded-lg px-2.5 py-1.5 text-xs font-bold text-navy jp-text">
+                        例: カタログ送付のお願い
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-teal-50/70 border border-teal-200 border-t-4 border-t-teal rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase text-teal bg-teal-100 px-2.5 py-0.5 rounded-md mb-2">Bước 2 • 宛名・挨拶</span>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">Người nhận &amp; Chào hỏi</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Tên công ty đầy đủ + Người nhận<strong class="jp-text">様</strong> ➔ Xưng tên + <strong class="jp-text text-teal">いつもお世話になっております</strong>. Nếu xin hoãn hạn, thêm lời cảm ơn giao dịch.
+                        </p>
+                    </div>
+                    <div class="mt-3 bg-white border border-teal-100 rounded-lg px-2.5 py-1.5 text-xs font-bold text-teal jp-text">
+                        例: ABC株式会社の王と申します。
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-orange-50/70 border border-orange-200 border-t-4 border-t-cam rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase text-cam bg-orange-100 px-2.5 py-0.5 rounded-md mb-2">Bước 3 • 主文 (Thân bài)</span>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">Bối cảnh ➔ Đệm ➔ Nhờ</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Lý do (<strong class="jp-text">実は…</strong>) ➔ Nối (<strong class="jp-text">つきましては</strong>) ➔ Từ đệm + <strong class="jp-text text-cam">～ていただけませんでしょうか</strong> + Thời hạn. Liệt kê nhiều mục dùng <strong class="jp-text">下記 ➔ 記 ➔ 以上</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-3 bg-white border border-orange-100 rounded-lg px-2.5 py-1.5 text-xs font-bold text-cam jp-text">
+                        例: 今月中にお送りいただけませんか
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-slate-50 border border-slate-300 border-t-4 border-t-slate-600 rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase text-slate-700 bg-slate-200 px-2.5 py-0.5 rounded-md mb-2">Bước 4 • 結びの文</span>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">Kết thư &amp; Ký tên</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Bày tỏ sự áy náy vì làm phiền đối tác trước khi kết thư. Nếu xin hoãn/gây bất tiện, dùng <strong class="jp-text">ご迷惑をお掛けして申し訳ございませんが…</strong>
+                        </p>
+                    </div>
+                    <div class="mt-3 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 jp-text">
+                        例: お忙しいところ恐縮ですが…
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TWO-COLUMN BENTO: CORE PHRASES (LEFT) & MNEMONICS + PITFALLS (RIGHT) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- Left Column (7 cols): 5 Core Phrases -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 bento-shadow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2.5 pb-3 mb-4 border-b-2 border-slate-100">
+                        <span class="w-7 h-7 rounded-full bg-teal text-white flex items-center justify-center font-extrabold text-sm">2</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-navy">5 Mẫu câu cốt lõi (<span class="jp-text">重要フレーズ</span>)</h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- Phrase 1 -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal/10 text-teal">1-1 Yêu cầu cơ bản</span>
+                                <span class="text-xs text-slate-500">Nhờ gửi catalog, tài liệu</span>
+                            </div>
+                            <p class="jp-text text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                お<ruby>手数<rt>てすう</rt></ruby>ですが、～をお<ruby>送<rt>おく</rt></ruby>り<span class="text-teal underline decoration-2 underline-offset-4">いただけませんでしょうか</span>。
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                <strong>Nghĩa:</strong> Xin lỗi vì làm phiền, nhưng anh/chị có thể gửi giúp tôi ~ được không ạ?
+                            </p>
+                        </div>
+
+                        <!-- Phrase 2 -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal/10 text-teal">1-1 Yêu cầu báo giá</span>
+                                <span class="text-xs text-slate-500">Dùng kèm danh sách 記 ... 以上</span>
+                            </div>
+                            <p class="jp-text text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                <span class="text-teal"><ruby>下記<rt>かき</rt></ruby>の<ruby>内訳<rt>うちわけ</rt></ruby>で</span>お<ruby>見積<rt>みつ</rt></ruby>もりをいただきたく<ruby>存<rt>ぞん</rt></ruby>じます。
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                <strong>Nghĩa:</strong> Tôi muốn nhận bảng báo giá theo chi tiết liệt kê dưới đây.
+                            </p>
+                        </div>
+
+                        <!-- Phrase 3 -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-cam/10 text-cam">1-2 Xin hoãn kỳ hạn</span>
+                                <span class="text-xs text-slate-500">Việc bất lợi cho đối phương</span>
+                            </div>
+                            <p class="jp-text text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                <span class="text-cam"><ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが</span>、<ruby>納期<rt>のうき</rt></ruby>を1<ruby>週間<rt>しゅうかん</rt></ruby>ほど<ruby>延<rt>の</rt></ruby>ばしていただけませんでしょうか。
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                <strong>Nghĩa:</strong> Rất xin lỗi nhưng anh/chị có thể lùi thời hạn giao hàng khoảng 1 tuần được không ạ?
+                            </p>
+                        </div>
+
+                        <!-- Phrase 4 -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-cam/10 text-cam">1-2 Xin đổi lịch hẹn</span>
+                                <span class="text-xs text-slate-500">Thay đổi do lý do phía mình</span>
+                            </div>
+                            <p class="jp-text text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                <span class="text-cam"><ruby>誠<rt>まこと</rt></ruby>に<ruby>勝手<rt>かって</rt></ruby>ながら</span>、<ruby>会議日程<rt>かいぎにってい</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>していただきたく、よろしくお願い申し上げます。
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                <strong>Nghĩa:</strong> Thật sự rất tự tiện, nhưng mong anh/chị đổi lịch họp giúp tôi.
+                            </p>
+                        </div>
+
+                        <!-- Phrase 5 -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-navy/10 text-navy">1-3 Thúc giục nhẹ nhàng</span>
+                                <span class="text-xs text-slate-500">Nhắc tài liệu / thanh toán trễ hạn</span>
+                            </div>
+                            <p class="jp-text text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                <span class="text-navy"><ruby>本日<rt>ほんじつ</rt></ruby>10<ruby>時現在<rt>じげんざい</rt></ruby></span>、まだこちらで<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りを<ruby>確認<rt>かくにん</rt></ruby>できておりません。
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                <strong>Nghĩa:</strong> Tính đến 10 giờ hôm nay, phía chúng tôi vẫn chưa xác nhận được việc nhận hàng/tài liệu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (5 cols): Mnemonics & Pitfalls -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+
+                <!-- Mnemonic Box -->
+                <div class="bg-teal-50/80 rounded-2xl p-5 border border-teal-200 border-l-[6px] border-l-teal bento-shadow">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xl">💡</span>
+                        <h2 class="text-lg font-extrabold text-teal">Mẹo ghi nhớ (Mnemonic)</h2>
+                    </div>
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <li class="bg-white/80 p-3 rounded-xl border border-teal-100">
+                            <strong class="text-navy block mb-1">🥪 Quy tắc "Bánh mì kẹp Yêu cầu":</strong>
+                            Luôn kẹp lời nhờ vả vào giữa <strong>2 lớp đệm</strong> để giảm sự đường đột:<br>
+                            <span class="jp-text text-xs font-bold text-teal">[恐れ入りますが]</span> + <span class="jp-text text-xs font-bold text-cam">[～ていただけませんか]</span> + <span class="jp-text text-xs font-bold text-navy">[お忙しいところ恐縮ですが]</span>
+                        </li>
+                        <li class="bg-white/80 p-3 rounded-xl border border-teal-100">
+                            <strong class="text-navy block mb-1">🔗 Cặp bài trùng <span class="jp-text">下記 – 記 – 以上</span>:</strong>
+                            Hễ trong thân bài xuất hiện chữ <strong class="jp-text text-teal">下記</strong> (dưới đây), bên dưới bắt buộc phải mở đầu danh sách bằng <strong class="jp-text text-teal">記</strong> và khóa sổ bằng <strong class="jp-text text-teal">以上</strong>.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Common Pitfalls Box -->
+                <div class="bg-orange-50/80 rounded-2xl p-5 border border-orange-200 border-l-[6px] border-l-cam bento-shadow flex-1">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xl">⚠️</span>
+                        <h2 class="text-lg font-extrabold text-cam">Lỗi thường gặp &amp; Cách sửa đúng</h2>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-orange-100">
+                            <div class="font-bold text-slate-800 mb-1">1. Dùng văn nói trực tiếp khi nhờ vả:</div>
+                            <div class="text-red-700 font-medium jp-text">❌ 納期を1週間ほど待ってくれますか。</div>
+                            <div class="text-emerald-700 font-bold jp-text mt-1">✅ 納期を1週間ほどお待ちいただけませんでしょうか。</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-orange-100">
+                            <div class="font-bold text-slate-800 mb-1">2. Nhầm Hán tự gần âm (<span class="jp-text">息苦しい vs 心苦しい</span>):</div>
+                            <div class="text-red-700 font-medium jp-text">❌ 誠に<strong>息苦しい</strong>お願いですが… <span class="font-sans text-xs">(nghẹt thở)</span></div>
+                            <div class="text-emerald-700 font-bold jp-text mt-1">✅ 誠に<strong>心苦しい</strong>お願いですが… <span class="font-sans text-xs">(áy náy, khó xử)</span></div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-orange-100">
+                            <div class="font-bold text-slate-800 mb-1">3. Thúc giục quá gắt gỏng:</div>
+                            <div class="text-slate-700 text-xs mt-0.5">Luôn thêm câu rào trước giữ hòa khí: <span class="jp-text font-bold text-navy">「何か事情がおありかもしれませんが」</span> (Có lẽ anh/chị có lý do riêng nhưng...).</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE SELF-CHECK QUIZ -->
+        <section id="quiz-section" class="quiz-section bg-navy text-white rounded-2xl p-5 sm:p-7 bento-shadow border-t-4 border-cam">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/15">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">TỰ KIỂM TRA NHANH • INTERACTIVE QUIZ</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Luyện tập trắc nghiệm Katagori 1</h2>
+                </div>
+                <div id="score-badge" class="hidden bg-amber-400 text-navy font-extrabold px-4 py-1.5 rounded-full text-sm sm:text-base shadow">
+                    Điểm số: <span id="score-value">0</span>/3
+                </div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Question 1 -->
+                <div class="bg-white/10 rounded-xl p-4 sm:p-5 border border-white/15" data-question="q1">
+                    <p class="font-bold text-base sm:text-lg text-white mb-3">
+                        <span class="text-amber-300">Câu 1:</span> Khi gửi lại email thúc giục tài liệu lần thứ 2 với cùng tiêu đề, bạn cần thêm ký hiệu gì vào cuối <span class="jp-text bg-white/15 px-2 py-0.5 rounded">件名</span>?
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectOption('q1', 'A', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">A.</span> <span class="jp-text">（再送）</span>
+                        </button>
+                        <button type="button" onclick="selectOption('q1', 'B', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">B.</span> <span class="jp-text">（至急）</span>
+                        </button>
+                        <button type="button" onclick="selectOption('q1', 'C', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">C.</span> <span class="jp-text">（確認）</span>
+                        </button>
+                    </div>
+                    <!-- Hidden Explanation -->
+                    <div id="exp-q1" class="hidden mt-3.5 p-3.5 rounded-xl bg-slate-900/75 border-l-4 border-emerald-400 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        <strong class="text-emerald-300">✅ Đáp án đúng: A. （再送）</strong><br>
+                        <strong>Giải thích:</strong> Theo quy tắc mục 1-3 trong giáo trình, khi gửi lại cùng một nội dung email để nhắc nhở/thúc giục lần thứ 2, người gửi cần thêm ký hiệu <span class="jp-text font-bold text-amber-300">（再送）</span> (Gửi lại) vào cuối tiêu đề để người nhận dễ nhận biết.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-white/10 rounded-xl p-4 sm:p-5 border border-white/15" data-question="q2">
+                    <p class="font-bold text-base sm:text-lg text-white mb-3">
+                        <span class="text-amber-300">Câu 2:</span> Chọn từ thích hợp điền vào chỗ trống:<br>
+                        <span class="jp-text font-normal text-amber-100 block mt-1">「お振り込みについてですが、本日（　　）まだご入金いただいておりません。」</span>
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectOption('q2', 'A', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">A.</span> <span class="jp-text">至急</span>
+                        </button>
+                        <button type="button" onclick="selectOption('q2', 'B', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">B.</span> <span class="jp-text">現在</span>
+                        </button>
+                        <button type="button" onclick="selectOption('q2', 'C', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">C.</span> <span class="jp-text">期限</span>
+                        </button>
+                    </div>
+                    <!-- Hidden Explanation -->
+                    <div id="exp-q2" class="hidden mt-3.5 p-3.5 rounded-xl bg-slate-900/75 border-l-4 border-emerald-400 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        <strong class="text-emerald-300">✅ Đáp án đúng: B. 現在</strong><br>
+                        <strong>Giải thích:</strong> Cụm <span class="jp-text font-bold text-amber-300">「本日現在」</span> (tính đến thời điểm hôm nay) là mẫu câu cố định dùng để xác nhận rõ mốc thời gian kiểm tra tài khoản/tài liệu trước khi nhắc đối tác. <span class="jp-text">至急</span> (khẩn cấp) và <span class="jp-text">期限</span> (kỳ hạn) không đi sau <span class="jp-text">本日</span> theo cấu trúc này.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-white/10 rounded-xl p-4 sm:p-5 border border-white/15" data-question="q3">
+                    <p class="font-bold text-base sm:text-lg text-white mb-3">
+                        <span class="text-amber-300">Câu 3:</span> Chọn câu viết thương mại trang trọng và chuẩn xác nhất để yêu cầu gửi bảng báo giá:
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button type="button" onclick="selectOption('q3', 'A', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">A.</span> <span class="jp-text">見積もりを送ってくれますか。</span>
+                        </button>
+                        <button type="button" onclick="selectOption('q3', 'B', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">B.</span> <span class="jp-text">お見積もりをお送りいただけませんでしょうか。</span>
+                        </button>
+                        <button type="button" onclick="selectOption('q3', 'C', this)" class="quiz-option text-left px-4 py-3 rounded-xl bg-white text-slate-800 border-2 border-transparent font-medium text-sm sm:text-base cursor-pointer">
+                            <span class="font-extrabold text-navy mr-1.5">C.</span> <span class="jp-text">見積もりを送ってくださいませんか。</span>
+                        </button>
+                    </div>
+                    <!-- Hidden Explanation -->
+                    <div id="exp-q3" class="hidden mt-3.5 p-3.5 rounded-xl bg-slate-900/75 border-l-4 border-emerald-400 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        <strong class="text-emerald-300">✅ Đáp án đúng: B. お見積もりをお送りいただけませんでしょうか。</strong><br>
+                        <strong>Giải thích:</strong> Trong văn viết thương mại, ta gắn tiền tố kính ngữ <span class="jp-text font-bold text-amber-300">お</span> trước danh từ (<span class="jp-text">お見積もり</span>) và dùng khiêm nhường ngữ <span class="jp-text font-bold text-amber-300">お送りいただけませんでしょうか</span>. Câu A (<span class="jp-text">～てくれますか</span>) là văn nói suồng sã; câu C (<span class="jp-text">～てくださいませんか</span>) kém trang trọng hơn so với <span class="jp-text">～ていただけませんでしょうか</span>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning message if incomplete -->
+            <div id="quiz-warning" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-cam/20 border border-cam text-amber-200 text-sm font-semibold">
+                ⚠️ Bạn vui lòng chọn đủ đáp án cho cả 3 câu hỏi trước khi bấm kiểm tra nhé!
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" id="btn-submit" onclick="checkQuiz()" class="bg-cam hover:bg-orange-600 text-white font-extrabold px-6 py-3 rounded-xl text-sm sm:text-base transition cursor-pointer shadow-md">
+                    Kiểm tra kết quả &amp; Xem giải thích
+                </button>
+                <button type="button" onclick="resetQuiz()" class="bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-xl text-sm sm:text-base transition cursor-pointer">
+                    Làm lại
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 pt-1">
+            <span>Giáo trình: しごとの日本語 メールの書き方編 • Katagori 1 (依頼)</span>
+            <span>Dành cho sinh viên ôn tập Tiếng Nhật Thương mại</span>
+        </footer>
+
+    </main>
+
+    <script>
+        const correctAnswers = { q1: 'A', q2: 'B', q3: 'B' };
+        let userSelections = { q1: null, q2: null, q3: null };
+        let isSubmitted = false;
+
+        function selectOption(questionId, optionValue, btnElement) {
+            if (isSubmitted) return; // Lock selection after submit until reset
+
+            userSelections[questionId] = optionValue;
+            document.getElementById('quiz-warning').classList.add('hidden');
+
+            // Remove selected class from sibling buttons
+            const container = btnElement.closest('[data-question]');
+            const buttons = container.querySelectorAll('.quiz-option');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+
+            // Highlight current button
+            btnElement.classList.add('selected');
+        }
+
+        function checkQuiz() {
+            // Check if all 3 questions are answered
+            if (!userSelections.q1 || !userSelections.q2 || !userSelections.q3) {
+                document.getElementById('quiz-warning').classList.remove('hidden');
+                return;
+            }
+
+            isSubmitted = true;
+            document.getElementById('quiz-warning').classList.add('hidden');
+
+            let score = 0;
+
+            ['q1', 'q2', 'q3'].forEach(qId => {
+                const container = document.querySelector(`[data-question="${qId}"]`);
+                const buttons = container.querySelectorAll('.quiz-option');
+                const chosen = userSelections[qId];
+                const correct = correctAnswers[qId];
+
+                if (chosen === correct) {
+                    score++;
+                }
+
+                buttons.forEach((btn, idx) => {
+                    const optLetter = ['A', 'B', 'C'][idx];
+                    btn.disabled = true;
+                    btn.classList.remove('selected');
+
+                    if (optLetter === correct) {
+                        btn.classList.add('correct');
+                    } else if (optLetter === chosen && chosen !== correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+
+                // Reveal explanation
+                document.getElementById(`exp-${qId}`).classList.remove('hidden');
+            });
+
+            // Show score badge
+            const scoreBadge = document.getElementById('score-badge');
+            document.getElementById('score-value').textContent = score;
+            scoreBadge.classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            isSubmitted = false;
+            userSelections = { q1: null, q2: null, q3: null };
+            document.getElementById('quiz-warning').classList.add('hidden');
+            document.getElementById('score-badge').classList.add('hidden');
+
+            ['q1', 'q2', 'q3'].forEach(qId => {
+                const container = document.querySelector(`[data-question="${qId}"]`);
+                const buttons = container.querySelectorAll('.quiz-option');
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('selected', 'correct', 'wrong');
+                });
+                document.getElementById(`exp-${qId}`).classList.add('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

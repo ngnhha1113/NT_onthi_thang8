@@ -1683,6 +1683,128 @@ main {
   }
 }
 
+
+/* Top-bar: multiple links */
+.landing .top-bar .top-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.landing .top-bar .top-cta.ghost {
+  background: transparent;
+}
+
+/* Course banner (other subject) */
+.landing .courses {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+.course-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #1b365d, #0f2447);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(27, 54, 93, 0.22);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.course-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(27, 54, 93, 0.3);
+  text-decoration: none;
+}
+
+.course-banner .course-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffb27a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.course-banner .course-icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.course-banner .course-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.course-banner .course-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #ffb27a;
+}
+
+.course-banner strong {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+
+.course-banner .course-desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+}
+
+.course-banner .course-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #f37021;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.course-banner .course-go .icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 640px) {
+  .course-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
+  }
+  .course-banner .course-go {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  .course-banner strong {
+    font-size: 16px;
+  }
+  .landing .top-bar .top-cta.ghost {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
+
 /* Sticky bottom action bar (mobile) */
 .mobile-bar {
   display: none;

@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  const CFG = Object.assign(
+    { assetBase: "assets/", meanLabel: "Nghĩa", emptyMsg: "" },
+    window.QUIZ_CONFIG || {}
+  );
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
   const els = {
     loader: document.getElementById("loader"),
     quiz: document.getElementById("quiz"),
@@ -74,10 +80,11 @@
   }
 
   function shuffleOpts(item) {
-    const order = [0, 1, 2, 3];
+    const order = [];
+    for (let i = 0; i < item.opts.length; i++) order.push(i);
     shuffleInPlace(order);
     item.opts = order.map((i) => item.opts[i]);
-    item.a = ["A", "B", "C", "D"][order.indexOf(item.a.charCodeAt(0) - 65)];
+    item.a = LETTERS[order.indexOf(item.a.charCodeAt(0) - 65)];
     return item;
   }
 
@@ -157,7 +164,9 @@
 
   function svgUse(id) {
     return (
-      '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#' +
+      '<svg class="icon" aria-hidden="true"><use href="' +
+      CFG.assetBase +
+      'icons.svg#' +
       id +
       '"/></svg>'
     );
@@ -231,7 +240,7 @@
     els.qTopic.title = q.topic;
     els.qText.textContent = q.q;
 
-    const letters = ["A", "B", "C", "D"];
+    const letters = LETTERS.slice(0, q.opts.length);
     const buttons = letters.map(function (letter, k) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -432,7 +441,7 @@
 
       const optsHtml = q.opts
         .map(function (text, idx) {
-          const letter = ["A", "B", "C", "D"][idx];
+          const letter = LETTERS[idx];
           let klass = "o";
           if (letter === q.a) klass += " correct";
           if (
@@ -503,7 +512,9 @@
           '<div class="opts-list">' +
           optsHtml +
           "</div>" +
-          '<div class="mean">Nghĩa: ' +
+          '<div class="mean">' +
+          CFG.meanLabel +
+          ": " +
           escapeHtml(q.mean) +
           "</div>" +
           "</article>"
@@ -585,16 +596,23 @@
       if (!state.quizActive) return;
       const k = (e.key || "").toLowerCase();
 
-      if (k === "a" || k === "b" || k === "c" || k === "d") {
-        e.preventDefault();
-        pick(k.toUpperCase());
-        return;
+      const cur = state.data[state.idx];
+      const nOpts = cur ? cur.opts.length : 4;
+      if (k.length === 1 && k >= "a" && k <= "f") {
+        const idx = k.charCodeAt(0) - 97;
+        if (idx < nOpts) {
+          e.preventDefault();
+          pick(LETTERS[idx]);
+          return;
+        }
       }
-      if (k >= "1" && k <= "4") {
-        e.preventDefault();
-        const letters = ["A", "B", "C", "D"];
-        pick(letters[parseInt(k, 10) - 1]);
-        return;
+      if (k.length === 1 && k >= "1" && k <= "6") {
+        const idx = parseInt(k, 10) - 1;
+        if (idx < nOpts) {
+          e.preventDefault();
+          pick(LETTERS[idx]);
+          return;
+        }
       }
       if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -633,7 +651,8 @@
     ) {
       els.loader.innerHTML =
         '<div class="loader"><div class="empty">' +
-        "Chưa có dữ liệu câu hỏi. Hãy chạy <code>python scripts/build_quiz.py</code> rồi tải lại trang." +
+        (CFG.emptyMsg ||
+          "Chưa có dữ liệu câu hỏi. Hãy chạy <code>python scripts/build_quiz.py</code> rồi tải lại trang.") +
         "</div></div>";
       els.quiz.classList.remove("active");
       els.loader.classList.add("active");
