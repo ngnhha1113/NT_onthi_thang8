@@ -1,0 +1,210 @@
+/* ===== Văn hóa Doanh nghiệp Nhật Bản (VHDN) – theme override + hub extras ===== */
+.vhdn {
+  --bg: #faf7f2;
+  --bg-2: #f1ece1;
+  --card: #ffffff;
+  --ink: #1a202c;
+  --muted: #5b6472;
+  --line: #e2d9c8;
+
+  --primary: #1e3a5f;
+  --primary-ink: #ffffff;
+  --primary-soft: #eef4fb;
+  --accent: #0f2942;
+
+  --cam: #b91c1c;
+  --cam-soft: #fef2f2;
+  --teal: #b45309;
+  --teal-soft: #fef3e2;
+
+  --good: #15803d;
+  --good-soft: #f0fdf4;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --warn: #b45309;
+  --warn-soft: #fef3e2;
+
+  --shadow-sm: 0 1px 2px rgba(30, 58, 95, 0.06);
+  --shadow-md: 0 4px 14px rgba(30, 58, 95, 0.08);
+  --shadow-lg: 0 12px 28px rgba(30, 58, 95, 0.12);
+
+  background-color: var(--bg);
+  background-image: radial-gradient(#e2d9c8 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+}
+
+.vhdn .landing .eyebrow .dot {
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.15);
+}
+.vhdn .app-header,
+.vhdn .mode-bar,
+.vhdn .mobile-bar {
+  background: rgba(250, 247, 242, 0.92);
+}
+.vhdn .feedback.bad {
+  border-color: rgba(185, 28, 28, 0.25);
+  color: #7f1d1d;
+}
+.vhdn .feedback.good {
+  color: #14532d;
+}
+.vhdn .landing .hero h1 .hl {
+  background: linear-gradient(135deg, var(--cam), #7f1d1d);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.vhdn .q-text,
+.vhdn .opt .text,
+.vhdn .review-item .q,
+.vhdn .review-item .opts-list .t {
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.jp {
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* ===== Hub extras (giống thu-tin.css) ===== */
+.hub-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .hub-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--t-fast), box-shadow var(--t-fast),
+    border-color var(--t-fast);
+}
+.hub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-soft);
+  text-decoration: none;
+}
+.hub-card .feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--icon-bg, var(--primary-soft));
+  color: var(--icon-fg, var(--primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hub-card .feature-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+.hub-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.hub-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+  flex: 1;
+}
+.hub-card .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 14px;
+}
+.hub-card .go .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.part-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .part-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.part-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14.5px;
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+.part-list a:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.part-list .n {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.part-list .t {
+  flex: 1;
+  min-width: 0;
+}
+.part-list .t small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.part-list .stars {
+  flex: 0 0 auto;
+}
+.stars {
+  color: #b45309;
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.hero-daruma {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(30, 58, 95, 0.12));
+  animation: floatY 6s ease-in-out infinite;
+}
