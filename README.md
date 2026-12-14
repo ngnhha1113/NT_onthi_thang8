@@ -1,6 +1,6 @@
 # Ôn thi tiếng Nhật (NT)
 
-Web tĩnh gồm 2 side, deploy trên Vercel:
+Web tĩnh gồm nhiều side, deploy trên Vercel:
 
 1. **Từ vựng** – trắc nghiệm đọc dữ liệu từ `Bo_cau_hoi_Tong_hop_Tu_vung.xlsx` (353 câu, 12 chủ đề).
    Mỗi câu có 4 lựa chọn A–D, hiển thị nghĩa từ vựng sau khi trả lời, hỗ trợ trộn câu/đáp án,
@@ -8,6 +8,10 @@ Web tĩnh gồm 2 side, deploy trên Vercel:
 2. **Thư tín thương mại** (`thu-tin/`) – ôn thi giữa kì ビジネスメールの書き方: trang kiến thức
    12 phần (có furigana bật/tắt), infographic 依頼 tái sử dụng từ file HTML có sẵn, và 43 câu
    trắc nghiệm dùng chung engine `assets/quiz.js`.
+
+3. **Bài tập N4** (`minna/`) – 117 câu trắc nghiệm theo ngữ pháp Minna no Nihongo bài 38–50:
+   trợ từ, ngữ pháp, điền từ, đồng nghĩa, đọc hiểu. Lọc bằng `quiz.html?dang=tro-tu` hoặc
+   `quiz.html?bai=38`. Dữ liệu: `data/minna_n4_questions.js`.
 
 ## Cấu trúc
 

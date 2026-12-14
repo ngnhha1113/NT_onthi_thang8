@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta name="description" content="Bài tập trắc nghiệm JLPT N4 theo Minna no Nihongo bài 38–50: trợ từ, ngữ pháp, điền từ, đồng nghĩa, đọc hiểu." />
+    <title>Bài tập N4 · Minna no Nihongo bài 38–50</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="../assets/vhdn.css" />
+  </head>
+  <body class="vhdn">
+    <main class="landing">
+      <nav class="top-bar">
+        <a class="brand" href="index.html" aria-label="Bài tập N4">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="../assets/icons.svg#i-book" /></svg>
+          </span>
+          <span class="brand-text">Bài tập<span class="brand-accent"> N4</span></span>
+        </a>
+        <a class="top-cta" href="../index.html">
+          <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-home" /></svg>
+          Từ vựng
+        </a>
+      </nav>
+
+      <section class="topics" aria-label="Chọn dạng bài">
+        <header class="section-head">
+          <h1>Trắc nghiệm N4 · Minna bài 38–50</h1>
+          <p>Chọn một dạng để luyện riêng, hoặc làm tất cả. Trả lời xong là có giải thích tiếng Việt.</p>
+        </header>
+        <div class="cta-row">
+          <a class="btn primary lg" href="quiz.html">
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-target" /></svg>
+            <span id="allLabel">Làm tất cả</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Theo dạng bài">
+        <header class="section-head"><h2>Theo dạng bài</h2></header>
+        <ul class="part-list" id="typeList"></ul>
+      </section>
+
+      <section class="features" aria-label="Theo bài">
+        <header class="section-head"><h2>Theo bài</h2></header>
+        <ul class="part-list" id="lessonList"></ul>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          <span>Bài tập N4</span> · Xem lại lý thuyết tại
+          <a href="https://tailieuhoctiengnhat.com/ngu-phap-minna.html" target="_blank" rel="noopener">tailieuhoctiengnhat.com</a> ·
+          <a href="../index.html">Về trang từ vựng</a>
+        </p>
+      </footer>
+    </main>
+
+    <script src="../data/minna_n4_questions.js"></script>
+    <script>
+      (function () {
+        var TYPE_DESC = {
+          "tro-tu": "は・が・を・に・で・ので・のに…",
+          "ngu-phap": "Chọn mẫu câu, cách chia đúng",
+          "dien-tu": "Chọn từ vựng hợp ngữ cảnh",
+          "dong-nghia": "だいたい 同じ 意味の 文",
+          "doc-hieu": "6 đoạn văn ngắn, mỗi đoạn 3 câu hỏi",
+        };
+        var LESSON_DESC = {
+          38: "Vるのは／のが／のを", 39: "～て・～で・～ので", 40: "～か・～かどうか・～てみる",
+          41: "いただく・くださる・やる", 42: "～ために・～のに", 43: "～そうです (trông có vẻ)・～てくる",
+          44: "～すぎる・～やすい／にくい", 45: "～場合は・～のに", 46: "～ところ・～ばかり",
+          47: "～そうです (nghe nói)・～ようです", 48: "Thể sai khiến ～(さ)せる", 49: "Kính ngữ 尊敬語",
+          50: "Khiêm nhường ngữ 謙譲語",
+        };
+        function row(href, n, title, desc, count) {
+          return '<li><a href="' + href + '"><span class="n">' + n + '</span><span class="t">' + title +
+            " <small>" + desc + '</small></span><span class="stars">' + count + " câu</span></a></li>";
+        }
+        var list = window.QUESTIONS;
+        document.getElementById("allLabel").textContent = "Làm tất cả " + list.length + " câu";
+        document.getElementById("typeList").innerHTML = window.QUIZ_TYPES.map(function (t, i) {
+          return row("quiz.html?dang=" + t.id, i + 1, t.name, TYPE_DESC[t.id], t.rows.length);
+        }).join("");
+        document.getElementById("lessonList").innerHTML = Object.keys(LESSON_DESC).map(function (n) {
+          var c = list.filter(function (q) { return q.lesson === Number(n); }).length;
+          return row("quiz.html?bai=" + n, n, "Bài " + n, LESSON_DESC[n], c);
+        }).join("");
+      })();
+    </script>
+  </body>
+</html>
