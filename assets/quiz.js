@@ -5,6 +5,29 @@
     { assetBase: "assets/", meanLabel: "Nghĩa", emptyMsg: "" },
     window.QUIZ_CONFIG || {}
   );
+  // Chữ trên giao diện; trang khác ngôn ngữ ghi đè qua QUIZ_CONFIG.labels
+  const T = Object.assign(
+    {
+      num: "Câu {i} / {n}",
+      skipped: "Đã bỏ qua",
+      answer: "Đáp án đúng: ",
+      correct: "Chính xác! Đáp án ",
+      wrong: "Sai. Bạn chọn {k}.",
+      picked: "Bạn chọn: ",
+      note: "Ghi chú",
+      confirm: "Còn {n} câu chưa làm. Bạn vẫn muốn kết thúc và xem điểm?",
+      msg90: "Xuất sắc! Bạn nắm rất vững.",
+      msg75: "Tốt! Còn chút ít cần ôn thêm.",
+      msg50: "Tạm ổn. Nên luyện thêm vài vòng.",
+      msg0: "Ôn lại nhé, bạn sẽ tiến bộ nhanh thôi!",
+      ok: "Đúng",
+      no: "Sai",
+      sk: "Bỏ qua",
+      un: "Chưa làm",
+      empty: "Không có câu nào thuộc bộ lọc này.",
+    },
+    CFG.labels || {}
+  );
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   const els = {
@@ -96,6 +119,8 @@
       opts: q.opts.slice(),
       a: q.a,
       mean: q.mean,
+      img: q.img,
+      note: q.note,
     }));
     state.data = state.baseData.slice();
     shuffleInPlace(state.data);
@@ -122,6 +147,40 @@
       }
       return c;
     });
+  }
+
+  // Chữ câu hỏi/đáp án; CFG.ruby bật cú pháp furigana {漢字|かな}
+  function fmt(s) {
+    const html = escapeHtml(s);
+    if (!CFG.ruby) return html;
+    return html.replace(
+      /\{([^{}|]+)\|([^{}|]+)\}/g,
+      "<ruby>$1<rt>$2</rt></ruby>"
+    );
+  }
+
+  function imgHtml(q) {
+    if (!q.img) return "";
+    return (
+      '<img class="q-img" alt="" loading="lazy" src="' +
+      escapeHtml((CFG.imgBase || "") + q.img) +
+      '" />'
+    );
+  }
+
+  function meanHtml(q, label) {
+    return (
+      (q.mean
+        ? '<div class="mean">' + (label || "") + escapeHtml(q.mean) + "</div>"
+        : "") +
+      (q.note
+        ? '<div class="q-note"><strong>' +
+          T.note +
+          ":</strong> " +
+          escapeHtml(q.note) +
+          "</div>"
+        : "")
+    );
   }
 
   function countStats() {
@@ -182,51 +241,53 @@
       html =
         '<div class="head">' +
         svgUse("i-warning") +
-        "Đã bỏ qua</div>" +
-        '<div class="ans-text">Đáp án đúng: ' +
+        T.skipped +
+        "</div>" +
+        '<div class="ans-text">' +
+        T.answer +
         q.a +
         " — " +
-        escapeHtml(correctOpt) +
+        fmt(correctOpt) +
         "</div>" +
-        '<div class="mean">' +
-        escapeHtml(q.mean) +
-        "</div>";
+        meanHtml(q);
     } else if (ans === q.a) {
       klass = "good show";
       html =
         '<div class="head">' +
         svgUse("i-check") +
-        "Chính xác! Đáp án " +
+        "<span>" +
+        T.correct +
         q.a +
         " — " +
-        escapeHtml(correctOpt) +
-        "</div>" +
-        '<div class="mean">' +
-        escapeHtml(q.mean) +
-        "</div>";
+        fmt(correctOpt) +
+        "</span></div>" +
+        meanHtml(q);
     } else {
       klass = "bad show";
       const chosenText = q.opts[ans.charCodeAt(0) - 65] || "(rỗng)";
       html =
         '<div class="head">' +
         svgUse("i-cross") +
-        "Sai. Bạn chọn " +
-        ans +
-        ".</div>" +
-        '<div class="ans-text">Bạn chọn: ' +
-        escapeHtml(chosenText) +
-        " · Đáp án đúng: " +
+        T.wrong.replace("{k}", ans) +
+        "</div>" +
+        '<div class="ans-text">' +
+        T.picked +
+        fmt(chosenText) +
+        " · " +
+        T.answer +
         q.a +
         " — " +
-        escapeHtml(correctOpt) +
+        fmt(correctOpt) +
         "</div>" +
-        '<div class="mean">' +
-        escapeHtml(q.mean) +
-        "</div>";
+        meanHtml(q);
     }
 
     els.feedback.className = "feedback " + klass;
     els.feedback.innerHTML = html;
+  }
+
+  function numLabel(idx, total) {
+    return T.num.replace("{i}", idx + 1).replace("{n}", total);
   }
 
   function render() {
@@ -235,10 +296,10 @@
     const total = state.data.length;
     const answered = state.answers[state.idx];
 
-    els.qPill.textContent = "Câu " + (state.idx + 1) + " / " + total;
+    els.qPill.textContent = numLabel(state.idx, total);
     els.qTopic.textContent = q.topic;
     els.qTopic.title = q.topic;
-    els.qText.textContent = q.q;
+    els.qText.innerHTML = fmt(q.q) + imgHtml(q);
 
     const letters = LETTERS.slice(0, q.opts.length);
     const buttons = letters.map(function (letter, k) {
@@ -252,7 +313,7 @@
         letter +
         "</span>" +
         '<span class="text">' +
-        escapeHtml(q.opts[k]) +
+        fmt(q.opts[k]) +
         "</span>" +
         '<span class="check-mark">' +
         svgUse("i-check") +
@@ -367,11 +428,7 @@
     const s = countStats();
     const unanswered = s.total - s.answered - s.skip;
     if (unanswered > 0) {
-      const ok = window.confirm(
-        "Còn " +
-          unanswered +
-          " câu chưa làm. Bạn vẫn muốn kết thúc và xem điểm?"
-      );
+      const ok = window.confirm(T.confirm.replace("{n}", unanswered));
       if (!ok) return;
     }
     state.done = true;
@@ -389,16 +446,16 @@
     let text = "";
     let icon = "i-sparkle";
     if (pct >= 90) {
-      text = "Xuất sắc! Bạn nắm rất vững.";
+      text = T.msg90;
       icon = "i-check";
     } else if (pct >= 75) {
-      text = "Tốt! Còn chút ít cần ôn thêm.";
+      text = T.msg75;
       icon = "i-sparkle";
     } else if (pct >= 50) {
-      text = "Tạm ổn. Nên luyện thêm vài vòng.";
+      text = T.msg50;
       icon = "i-eye";
     } else {
-      text = "Ôn lại nhé, bạn sẽ tiến bộ nhanh thôi!";
+      text = T.msg0;
       icon = "i-warning";
     }
     return svgUse(icon) + "<span>" + text + "</span>";
@@ -457,20 +514,13 @@
             '"><span class="l">' +
             letter +
             '</span><span class="t">' +
-            escapeHtml(text) +
+            fmt(text) +
             "</span></div>"
           );
         })
         .join("");
 
-      const statusLabel =
-        status === "ok"
-          ? "Đúng"
-          : status === "no"
-          ? "Sai"
-          : status === "sk"
-          ? "Bỏ qua"
-          : "Chưa làm";
+      const statusLabel = T[status];
       const statusIcon =
         status === "ok"
           ? "i-check"
@@ -491,10 +541,8 @@
       items.push(
         '<article class="review-item">' +
           '<div class="row">' +
-          '<span class="q-pill">Câu ' +
-          (i + 1) +
-          " / " +
-          total +
+          '<span class="q-pill">' +
+          numLabel(i, total) +
           "</span>" +
           '<span class="q-topic">' +
           escapeHtml(q.topic) +
@@ -507,22 +555,19 @@
           "</span>" +
           "</div>" +
           '<div class="q">' +
-          escapeHtml(q.q) +
+          fmt(q.q) +
+          imgHtml(q) +
           "</div>" +
           '<div class="opts-list">' +
           optsHtml +
           "</div>" +
-          '<div class="mean">' +
-          CFG.meanLabel +
-          ": " +
-          escapeHtml(q.mean) +
-          "</div>" +
+          meanHtml(q, CFG.meanLabel + ": ") +
           "</article>"
       );
     }
     els.reviewList.innerHTML =
       items.length === 0
-        ? '<div class="empty">Không có câu nào thuộc bộ lọc này.</div>'
+        ? '<div class="empty">' + T.empty + "</div>"
         : items.join("");
   }
 

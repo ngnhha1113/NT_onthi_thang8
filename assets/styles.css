@@ -1873,3 +1873,7 @@ main {
     font-size: 26px;
   }
 }
+
+.course-banner[id] {
+  scroll-margin-top: 24px;
+}

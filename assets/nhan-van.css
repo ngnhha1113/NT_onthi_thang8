@@ -1,0 +1,98 @@
+/* ===== Kiến thức Nhật Bản (nhan-van-vi / nhan-van-ja) – nạp sau vhdn.css ===== */
+.nv-vi {
+  --primary: #0f5c4d;
+  --primary-soft: #e8f5f1;
+  --accent: #0a4238;
+}
+.nv-ja {
+  --primary: #5b2a86;
+  --primary-soft: #f4edfa;
+  --accent: #3f1c5f;
+}
+.nv-vi .landing .hero h1 .hl,
+.nv-ja .landing .hero h1 .hl {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Furigana */
+ruby {
+  ruby-position: over;
+}
+ruby rt {
+  font-size: 0.55em;
+  font-weight: 500;
+  color: var(--muted);
+  user-select: none;
+}
+html.no-ruby rt {
+  display: none;
+}
+.nv-ja .q-text,
+.nv-ja .review-item .q {
+  line-height: 1.9;
+}
+.nv-ja .ruby-btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+.nv-ja .ruby-btn[aria-pressed="false"] {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+/* Hình minh họa */
+.q-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(200px, 60%);
+  max-height: 170px;
+  margin: 14px auto 4px;
+  mix-blend-mode: multiply;
+}
+.review-item .q-img {
+  max-width: 120px;
+  max-height: 100px;
+  margin: 8px 0;
+}
+
+/* Ghi chú khi đề cũ hoặc bảng đáp án gốc ghi nhầm */
+.q-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--warn);
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: #7c3a06;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Chọn khoảng câu */
+.range-block + .range-block {
+  margin-top: 18px;
+}
+.range-block h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.range-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.range-links a {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.range-links a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}

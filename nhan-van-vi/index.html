@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f5c4d" />
+    <meta name="description" content="Ôn thi Chinh phục kiến thức Nhật Bản: 400 câu trắc nghiệm tiếng Việt về văn hóa đại chúng, địa lý, kinh tế – công nghiệp và thể thao." />
+    <title>Kiến thức Nhật Bản · 400 câu tiếng Việt</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="../assets/vhdn.css" />
+    <link rel="stylesheet" href="../assets/nhan-van.css" />
+  </head>
+  <body class="vhdn nv-vi">
+    <main class="landing">
+      <nav class="top-bar">
+        <a class="brand" href="index.html" aria-label="Kiến thức Nhật Bản">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="../assets/icons.svg#i-flag-jp" /></svg>
+          </span>
+          <span class="brand-text">Kiến thức<span class="brand-accent"> Nhật Bản</span></span>
+        </a>
+        <div class="top-links">
+          <a class="top-cta ghost" href="../nhan-van-ja/index.html" hreflang="ja" lang="ja">日本語版</a>
+          <a class="top-cta" href="../index.html">
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-home" /></svg>
+            Trang chủ
+          </a>
+        </div>
+      </nav>
+
+      <section class="topics" aria-label="Chinh phục kiến thức Nhật Bản">
+        <header class="section-head">
+          <h1>Chinh phục kiến thức Nhật Bản</h1>
+          <p>400 câu trắc nghiệm tiếng Việt, 4 chủ đề. Câu hỏi và đáp án lấy từ bộ đề ôn tập của cuộc thi.</p>
+        </header>
+        <div class="cta-row">
+          <a class="btn primary lg" href="quiz.html?so=50">
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-target" /></svg>
+            Làm 50 câu ngẫu nhiên
+          </a>
+          <a class="btn ghost lg" href="quiz.html">
+            <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-grid" /></svg>
+            Làm cả 400 câu
+          </a>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Theo chủ đề">
+        <header class="section-head"><h2>Theo chủ đề</h2></header>
+        <ul class="part-list" id="setList"></ul>
+      </section>
+
+      <section class="features" aria-label="Học từng phần 20 câu">
+        <header class="section-head">
+          <h2>Học từng phần 20 câu</h2>
+          <p>Số câu theo đúng thứ tự trong đề gốc.</p>
+        </header>
+        <div id="rangeList"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p><span>Kiến thức Nhật Bản</span> · <a href="../nhan-van-ja/index.html" hreflang="ja">Bản tiếng Nhật (700 câu)</a> · <a href="../index.html">Về trang chủ</a></p>
+      </footer>
+    </main>
+
+    <script src="../data/nhan_van_vi_questions.js"></script>
+    <script>
+      (function () {
+        var DESC = ["Manga, anime, game, âm nhạc, điện ảnh","Đảo, khí hậu, hành chính, thiên tai","Doanh nghiệp, năng lượng, thương mại","Sumo, võ đạo, bóng chày, Olympic"];
+        var STEP = 20;
+        function count(id) {
+          return window.QUESTIONS.filter(function (q) { return q.set === id; }).length;
+        }
+        var sets = window.QUIZ_SETS;
+        var notes = window.QUESTIONS.filter(function (q) { return q.note; }).length;
+        document.getElementById("setList").innerHTML = sets.map(function (s, i) {
+          return '<li><a href="quiz.html?bo=' + s.id + '"><span class="n">' + (i + 1) + '</span><span class="t">' +
+            s.name + " <small>" + DESC[i] + '</small></span><span class="stars">' + count(s.id) + " câu</span></a></li>";
+        }).join("") +
+          '<li><a href="quiz.html?ghi-chu=1"><span class="n">!</span><span class="t">Câu cần lưu ý <small>Đề gốc có chỗ chưa chính xác</small></span><span class="stars">' +
+          notes + " câu</span></a></li>";
+        document.getElementById("rangeList").innerHTML = sets.map(function (s) {
+          var links = "", total = count(s.id);
+          for (var a = 1; a <= total; a += STEP) {
+            var b = Math.min(a + STEP - 1, total);
+            links += '<a href="quiz.html?bo=' + s.id + "&tu=" + a + "&den=" + b + '">Câu ' + a + "–" + b + "</a>";
+          }
+          return '<div class="range-block"><h3>' + s.name + '</h3><div class="range-links">' + links + "</div></div>";
+        }).join("");
+      })();
+    </script>
+  </body>
+</html>
