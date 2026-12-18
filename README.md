@@ -16,7 +16,7 @@ Web tĩnh gồm nhiều side, deploy trên Vercel:
 4. **Nhân văn – tiếng Việt** (`nhan-van-vi/`) – 400 câu "Chinh phục kiến thức Nhật Bản", 4 chủ đề.
    Dữ liệu: `data/nhan_van_vi_questions.js`.
 5. **Nhân văn – tiếng Nhật** (`nhan-van-ja/`) – 700 câu クイズ日本事情 (大阪日本語教育センター), 3 cấp độ,
-   có furigana và hình (`assets/nhan-van/`). Dữ liệu: `data/nhan_van_ja_questions.js`.
+   có giải thích tiếng Việt, furigana và hình (`assets/nhan-van/`). Dữ liệu: `data/nhan_van_ja_questions.js`.
 
    Cả hai lọc bằng `quiz.html?bo=2&tu=1&den=20`, `?so=50` (ngẫu nhiên), `?ghi-chu=1`. Trường `a` là đáp án theo
    bảng đáp án gốc; `note` là ghi chú; `fix` là đáp án đúng thực tế ở những câu bảng gốc ghi nhầm (chưa dùng để chấm).
